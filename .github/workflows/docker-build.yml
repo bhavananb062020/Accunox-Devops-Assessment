@@ -33,3 +33,18 @@ jobs:
           context: .
           push: ${{ github.event_name == 'push' }}
           tags: bhavananb062020/wisecow:latest
+
+  deploy-to-minikube:
+    name: Deploy to Minikube
+    needs: build-and-push
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Update Kubernetes deployment
+        run: |
+          kubectl set image deployment/wisecow-deployment wisecow=bhavanananb062020/wisecow:latest
+
+      - name: Verify deployment rollout
+        run: |
+          kubectl rollout status deployment/wisecow-deployment
