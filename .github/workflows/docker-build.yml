@@ -30,7 +30,8 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ./Problem-1-Wisecow
+          file: ./Problem-1-Wisecow/Dockerfile
           push: ${{ github.event_name == 'push' }}
           tags: bhavananb062020/wisecow:latest
 
@@ -43,7 +44,7 @@ jobs:
     steps:
       - name: Update Kubernetes deployment
         run: |
-          kubectl set image deployment/wisecow-deployment wisecow=bhavanananb062020/wisecow:latest
+          kubectl set image deployment/wisecow-deployment wisecow=bhavananb062020/wisecow:latest
 
       - name: Verify deployment rollout
         run: |
